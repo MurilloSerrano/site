@@ -1,102 +1,102 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, Stethoscope, Workflow } from "lucide-react";
 
-export default function Home() {
+import { Logo } from "@/components/layout/logo";
+import { Button } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
+import { isDemoMode } from "@/lib/env";
+
+const pillars = [
+  {
+    icon: Stethoscope,
+    title: "Diagnóstico",
+    text: "Mapeie processos, tarefas repetitivas e gargalos com apoio de IA.",
+  },
+  {
+    icon: Workflow,
+    title: "Automação",
+    text: "Transforme recomendações em fluxos conectados a n8n, webhooks e APIs.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Aprovação",
+    text: "Nenhuma ação externa sensível acontece sem a sua autorização.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Isolamento e LGPD",
+    text: "Cada empresa em seu próprio ambiente, com permissões por função.",
+  },
+];
+
+export const dynamic = "force-dynamic";
+
+export default function HomePage() {
+  const demo = isDemoMode();
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="flex min-h-dvh flex-col">
+      <header className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6">
+        <Logo />
+        <nav className="flex items-center gap-2">
+          <Button variant="ghost" asChild>
+            <Link href="/login">Entrar</Link>
+          </Button>
+          <Button asChild>
+            <Link href="/register">Criar conta</Link>
+          </Button>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16">
+        <div className="max-w-3xl space-y-6 animate-in fade-in-0 slide-in-from-bottom-2 duration-500">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-primary-light">
+            <Sparkles className="size-3.5" aria-hidden />
+            Agente de diagnóstico e automação de processos
+          </span>
+          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+            {siteConfig.slogan}
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            O AutoPilot AI ajuda clínicas, agências, lojas, restaurantes e prestadores de serviço a encontrar tarefas
+            repetitivas, planejar automações e acompanhar resultados — com você aprovando cada passo.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button size="lg" asChild>
+              <Link href="/register">
+                Começar agora <ArrowRight />
+              </Link>
+            </Button>
+            {demo ? (
+              <>
+                <Button size="lg" variant="secondary" asChild>
+                  <Link href="/app">Ver demo do cliente</Link>
+                </Button>
+                <Button size="lg" variant="ghost" asChild>
+                  <Link href="/admin">Ver demo do admin</Link>
+                </Button>
+              </>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {pillars.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="rounded-xl border border-border bg-card p-5">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary-light">
+                <Icon className="size-4" aria-hidden />
+              </span>
+              <h2 className="mt-4 text-sm font-semibold text-foreground">{title}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+            </div>
+          ))}
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      <footer className="border-t border-border">
+        <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-6 text-xs text-muted-foreground">
+          <span>© 2026 {siteConfig.name}</span>
+          <span>{siteConfig.slogan}</span>
+        </div>
       </footer>
     </div>
   );
